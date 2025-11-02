@@ -1,0 +1,25 @@
+@startuml основное решение
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+Person(local_oper, "Фермер", "Управляет фермой")
+Person(local_vet, "Ветеринар", "Следит за состоянием животных")
+Person(external_oper, "Центральный оператор", "Отслеживает реакции персонала фермы")
+
+System(local_analitics, "Система аналитики", "Аналитика в реальном времени")
+System(local_monitoring, "Система мониторинга", "Хранение и обработка событий")
+System(local_notif, "Система оповещений", "Рассылка оповещений")
+System(local_mechanics, "Edge-устройсва", "Кормушки, видео-камеры, фильтры и т.д.")
+
+System(external_platform, "Cloud платформа мониторинга ферм", "Новая облачная платформа")
+
+Rel(local_oper, local_monitoring, "Просмотр текущего состояния фермы")
+Rel(local_vet, local_monitoring, "Контроль состояния животных")
+Rel(local_notif, local_oper, "Асинхронная отправка всех уведомлений")
+Rel(local_notif, local_vet, "Асинхронная отправка уведомлений о здоровье")
+Rel(external_oper, external_platform, "Контроль реакций персонала фермы")
+
+Rel(local_mechanics, local_analitics, "Отправка данных для анализа")
+Rel(local_analitics, local_monitoring, "Отправка результатов аналитики")
+Rel(local_monitoring, local_notif, "Асинхронные события по инцидентам")
+Rel(local_monitoring, external_platform, "Асинхронная отправка данных мониторинга и реакций")
